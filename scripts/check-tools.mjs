@@ -9,9 +9,10 @@
 // Run: node scripts/check-tools.mjs   (Node 18 or newer, no dependencies)
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 const TOOLS_PAGE = process.env.TOOLS_PAGE || 'https://postra.co.uk/docs/mcp/tools/';
-const root = new URL('..', import.meta.url).pathname;
+const root = fileURLToPath(new URL('..', import.meta.url));
 
 const response = await fetch(TOOLS_PAGE);
 if (!response.ok) {
