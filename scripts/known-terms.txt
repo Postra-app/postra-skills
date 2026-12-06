@@ -1,0 +1,62 @@
+# Words in backticks in the skills that are not Postra tools: field names,
+# values, post states, platform names and HTML tags the skills mention.
+# check-tools.mjs fails on a backticked word that is neither a tool on the
+# published tools page nor listed here, so a renamed or removed tool is
+# caught. Add a word here only when it is not a tool.
+DRAFT
+ERROR
+English
+PUBLISHED
+QUEUE
+Z
+__type
+attachments
+boards
+channel
+copy
+customParams
+date
+days
+endDate
+error
+facebook
+false
+group
+h1
+h2
+h3
+headline
+horizontal
+id
+identifier
+images
+instagram
+integrationId
+isPremium
+language
+li
+link
+linkedin
+methodName
+output
+p
+path
+platform
+postId
+postsAndComments
+preview
+prompt
+rules
+settings
+shortLink
+socialPost
+startDate
+strong
+tools
+topic
+type
+u
+ul
+url
+vertical
+x
