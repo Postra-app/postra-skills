@@ -36,7 +36,7 @@ Needs the Postra MCP connector. If the Postra tools are missing, tell the user t
   - `shortLink`: `false` unless the user asks for short links
   - `type`: `"draft"`, `"schedule"` or `"now"`
   - `postsAndComments`: `[{ "content": "<p>...</p>", "attachments": [] }]`. The first item is the post, later items are comments or thread parts. `attachments` is required even when empty.
-  - `settings`: an array of `{ "key": ..., "value": ... }` pairs, one for each setting the schema marks as required. Do not send `__type`.
+  - `settings`: an array of `{ "key": ..., "value": ... }` pairs, one for each setting the schema marks as required. When the schema says no settings are needed, send `[]`. Do not send `__type`: Postra sets it itself, even though the schema lists it as required.
 - The call returns a `postId` for each post. It is the `id` that `listScheduledPosts` shows. Use it to check the post was saved.
 - `listScheduledPosts` returns one row per channel with `id`, `group`, `channel`, `platform`, `preview` (the first words, not the whole text), the date, `url` once published, `error`, and a state: `DRAFT`, `QUEUE` (scheduled), `PUBLISHED` or `ERROR` (failed, with the reason in `error`).
 
@@ -45,7 +45,7 @@ Needs the Postra MCP connector. If the Postra tools are missing, tell the user t
 - **Drafts by default.** Create posts with `type: "draft"` unless the user said, in this conversation, to schedule or publish. Never use `type: "now"` unless the user asked to publish now, in those words.
 - **Show before you save.** Show the full text for every channel and the dates, and wait for a yes, before calling `integrationSchedulePostTool`.
 - **Channels come from `integrationList`.** Use the `id` it returns. Never guess an id. If the user names a channel that is not in the list, say so and stop.
-- **Ask the platform first.** Call `integrationSchema` for each platform before writing for it. It gives the maximum length and the settings that platform needs. Stay inside them.
+- **Ask the platform first.** Call `integrationSchema` for each platform before writing for it. It gives the maximum length and the settings that platform needs. Stay inside them, and count the length yourself, also for a draft: Postra checks a draft only for empty text, so a draft that is too long saves and fails later, when it is scheduled. X counts every link as 23 characters; the other platforms count the whole link.
 - **Times are UTC.** The tools take a full ISO date and time ending in `Z`. Ask for the user's timezone if you do not know it, convert, and show both the local time and UTC in your summary.
 - **Text is HTML.** Wrap every line in `<p>`. Allowed tags: `h1`, `h2`, `h3`, `u`, `strong`, `li`, `ul`, `p`. Do not put `u` and `strong` on the same text.
 - **Ids in settings come from the channel, never from a guess.** When `integrationSchema` lists a tool under `tools` (for example `boards` for Pinterest), call `triggerTool` with the channel `id` and that `methodName`, show the user the names it returns, and use the `id` of the one they pick. A name is not an id.
