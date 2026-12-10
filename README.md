@@ -8,15 +8,28 @@ The skills are packaged for Claude and were tested with Claude. Each one is a pl
 
 ### 1. Connect Postra
 
-You need a paid Postra plan, and you need to be an owner or admin of the workspace.
+You need a Postra plan (the free trial counts), and you need to be an owner or admin of the workspace.
 
-**Claude (web and desktop):** open Settings, then Connectors, then Add custom connector. Name it Postra, paste the address below and sign in with your Postra account.
+There are two ways to connect. They give your assistant different tools:
+
+| Way | What your assistant can do |
+|---|---|
+| **From the directory** (Claude, ChatGPT) | Plan, schedule and report: channels, drafts and scheduled posts, your media library, the calendar and analytics. It can move or delete a post. It does not make AI graphics or AI video. |
+| **The full server** (custom connector or API key) | Everything above except moving and deleting, which it asks you to approve, plus AI graphics, AI video and Postra's own assistant. |
+
+Every skill works with both, except `branded-post` and the AI video in `video-post`, which need the full server.
+
+**Claude, from the directory:** open [claude.ai/directory/postra](https://claude.ai/directory/postra), add Postra and sign in with your Postra account.
+
+**ChatGPT, from the directory:** open [Postra in ChatGPT](https://chatgpt.com/plugins/plugin_asdk_app_6b058267c70c819184aa2d56279f3e66), choose Install plugin and sign in with your Postra account.
+
+**Claude, the full server (web and desktop):** open Settings, then Connectors, then Add custom connector. Name it Postra, paste the address below and sign in with your Postra account.
 
 ```
 https://app.postra.co.uk/api/mcp
 ```
 
-**Claude Code:** use your API key from Postra (Settings, Developers, Access).
+**Claude Code, the full server:** use your API key from Postra (Settings, Developers, Access).
 
 ```bash
 claude mcp add postra \
@@ -63,7 +76,7 @@ Ask in your own words, or type `/` and pick a skill. In Claude Code the skills a
 - **Nothing goes out without your yes.** Every skill shows you the posts first and saves them as drafts unless you ask to schedule.
 - **Posts are created in Postra,** so you can open, edit and move them in the calendar like any other post.
 - **Plan allowances apply.** Scheduled posts count towards your plan's monthly posts. Drafts do not. AI graphics and AI video use your plan's monthly AI allowance, and the skill tells you before it makes one.
-- **Moving and deleting a post needs your click.** The assistant shows a confirmation card and the post changes only when you approve it. If your assistant shows no card, move or delete the post in Postra, in the calendar.
+- **Moving and deleting a post needs your yes.** With the full server the assistant shows a confirmation card and the post changes only when you approve it there; if your assistant shows no card, move or delete the post in Postra, in the calendar. With Postra from the directory the assistant asks you in the chat first, then does it.
 - The full list of tools is in the [Postra MCP documentation](https://postra.co.uk/docs/mcp/tools/).
 
 ## If something does not work
@@ -72,16 +85,17 @@ Ask in your own words, or type `/` and pick a skill. In Claude Code the skills a
 |---|---|
 | The assistant says it has no Postra tools | The connector is not connected in this chat. Connect it (step 1) and start a new conversation. |
 | "Unauthorized" or 401 | In Claude Code, the API key is wrong or was replaced: copy it again from Postra (Settings, Developers, Access). In Claude, remove the connector and sign in again. |
-| A message about your plan or role | The connector needs a paid plan, and your account has to be an owner or admin of the workspace. |
+| A message about your plan or role | The connector needs a Postra plan or a running free trial, and your account has to be an owner or admin of the workspace. |
+| The assistant says it cannot make a graphic or a video | Postra was added from the directory. AI graphics and AI video need the full server: see step 1. |
 | A channel is missing from the list | It is not connected in Postra, or your plan does not include that platform. Check Postra, Channels. |
 | A post failed | Ask "what failed and why?" (`calendar-check`) or "fix it" (`fix-failed-posts`). If the reason is that the channel needs reconnecting, do that in Postra, Channels. |
-| No confirmation card when moving or deleting | Your assistant does not show cards. Do it in Postra, in the calendar. |
+| No confirmation card when moving or deleting | With the full server, your assistant does not show cards: do it in Postra, in the calendar. With Postra from the directory there is no card: the assistant asks in the chat. |
 
 ## Other assistants
 
 A skill is one Markdown file, `skills/<name>/SKILL.md`. Any assistant that is connected to Postra can follow it.
 
-- **ChatGPT:** add Postra as a connector ([how](https://postra.co.uk/docs/mcp/setup/#chatgpt-and-claude-in-the-browser)), then paste the contents of the `SKILL.md` you want into the instructions of a project, or into the chat before your request.
+- **ChatGPT:** add Postra ([how](https://postra.co.uk/docs/mcp/setup/#chatgpt)), then paste the contents of the `SKILL.md` you want into the instructions of a project, or into the chat before your request.
 - **Cursor, Codex, VS Code and other coding assistants:** connect Postra ([setup for each tool](https://postra.co.uk/docs/mcp/setup/)), then add the `SKILL.md` as a rule or instruction file, or point the assistant at it.
 
 Only the lines at the top of the file between `---` are specific to Claude. The rest is ordinary instructions.
