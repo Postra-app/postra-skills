@@ -1,6 +1,29 @@
-# Postra skills for AI assistants
+<p align="center">
+  <a href="https://postra.co.uk"><img src="https://postra.co.uk/logon3obackground.webp" alt="Postra" width="120"></a>
+</p>
 
-Plan, write and schedule social media posts in [Postra](https://postra.co.uk) from your AI assistant. Connect Postra once, then add the skills.
+<h1 align="center">Postra skills for AI assistants</h1>
+
+<p align="center">
+  <strong>Plan, write and schedule your social media posts by asking your AI assistant.</strong><br/>
+  Nine ready-made skills for Claude, ChatGPT and other assistants.
+</p>
+
+<p align="center">
+  <a href="https://github.com/Postra-app/postra-skills/releases/latest"><img src="https://img.shields.io/github/v/release/Postra-app/postra-skills?label=release" alt="Latest release"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="License: MIT"></a>
+  <a href="https://postra.co.uk/docs/mcp/"><img src="https://img.shields.io/badge/docs-postra.co.uk-38bdf8.svg" alt="Docs"></a>
+</p>
+
+---
+
+[Postra](https://postra.co.uk) is a social media scheduler: one calendar for Facebook, Instagram, LinkedIn, TikTok and a dozen more platforms. A skill teaches your assistant how to do one job in Postra well, for example plan a week of posts or find out why a post failed. You say what you want in your own words; the assistant writes the posts, shows them to you and saves them in your Postra calendar.
+
+**In short:** connect Postra once, add the skills, then ask. For example:
+
+> Plan next week on LinkedIn and Facebook around our spring sale.
+
+**On this page:** [Set up](#set-up) · [Skills](#skills) · [Good to know](#good-to-know) · [If something does not work](#if-something-does-not-work) · [Other assistants](#other-assistants)
 
 The skills are packaged for Claude and were tested with Claude. Each one is a plain text file, so other assistants can use them too: see [Other assistants](#other-assistants).
 
