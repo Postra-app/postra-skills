@@ -21,4 +21,7 @@ Needs the Postra MCP connector. If the Postra tools are missing, tell the user t
    - **Clashes.** Two different posts on one channel within an hour of each other.
 5. **Offer one next step,** for example planning the empty days. Do not create anything unless the user asks.
 
-If the user wants a post moved or removed: call `reschedulePost` (with the post `id` and the new UTC time) or `deletePost` (with the post `group`) once. Neither changes anything by itself. Each shows the user a confirmation card, and the change happens only when they approve it there, so point them to the card and do not ask for a "yes" in the chat. If no card appears (some assistants, such as terminal ones, do not show cards), tell them to do it in Postra, in the calendar.
+If the user wants a post moved or removed, use `reschedulePost` (with the post `id` and the new UTC time) or `deletePost` (with the post `group`). They work in one of two ways, and the tool's own description says which:
+
+- **It only asks.** The tool shows the user a confirmation card, and the change happens only when they approve it there. Call it once, point them to the card and do not ask for a "yes" in the chat. If no card appears (some assistants, such as terminal ones, do not show cards), tell them to do it in Postra, in the calendar.
+- **It moves or deletes the post** (Postra added from the Claude directory or as the ChatGPT plugin). It acts at once. First name the post, its channel and its date, and wait for a yes in the chat. Then call it once.
