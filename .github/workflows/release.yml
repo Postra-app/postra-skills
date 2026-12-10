@@ -1,0 +1,41 @@
+name: Release the skills as zips
+
+# A release is one zip per skill, for people who upload a skill to Claude by
+# hand. The zips are built here from the tag, so a release always holds the
+# skills as they are in the repository at that tag.
+#
+# To release: git tag v1.1.0 && git push origin v1.1.0
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 5
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Check tool names in the skills
+        run: node scripts/check-tools.mjs
+
+      # Each zip holds one folder, <skill>/SKILL.md, which is the layout Claude
+      # takes on upload.
+      - name: Zip each skill
+        run: |
+          mkdir dist
+          cd skills
+          for skill in */; do
+            zip -r -X "../dist/${skill%/}.zip" "$skill"
+          done
+          ls -l ../dist
+
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" dist/*.zip --title "$GITHUB_REF_NAME" --generate-notes
