@@ -69,6 +69,18 @@ url
 vertical
 x
 Z
+caption
+clips
+contain
+cover
+end
+endCard
+fit
+message
+seconds
+square
+start
+status
 
 # A helper that Postra from the Claude directory or the ChatGPT plugin offers
 # as a tool of its own. The tools page lists the full server's tools.
