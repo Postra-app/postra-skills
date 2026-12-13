@@ -4,7 +4,12 @@ name: Release the skills as zips
 # hand. The zips are built here from the tag, so a release always holds the
 # skills as they are in the repository at that tag.
 #
-# To release: git tag v1.1.0 && git push origin v1.1.0
+# The notes of the release are the message of the tag, written by hand: what is
+# new, in plain words. Generated notes list pull requests with the account that
+# opened each one, which tells a reader nothing about the skills.
+#
+# To release: git tag -a v1.3.0 (write the notes in the editor that opens)
+#             git push origin v1.3.0
 
 on:
   push:
@@ -38,4 +43,13 @@ jobs:
       - name: Publish the release
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" dist/*.zip --title "$GITHUB_REF_NAME" --generate-notes
+        run: |
+          # The checkout may hold the tag without its message.
+          git fetch --quiet --force origin "refs/tags/$GITHUB_REF_NAME:refs/tags/$GITHUB_REF_NAME"
+          if [ "$(git cat-file -t "refs/tags/$GITHUB_REF_NAME")" != tag ]; then
+            echo "::error::$GITHUB_REF_NAME has no message. Tag with: git tag -a $GITHUB_REF_NAME"
+            exit 1
+          fi
+          # The subject and the body, so a signed tag's signature stays out.
+          git tag --list --format='%(contents:subject)%0a%0a%(contents:body)' "$GITHUB_REF_NAME" > notes.md
+          gh release create "$GITHUB_REF_NAME" dist/*.zip --title "$GITHUB_REF_NAME" --notes-file notes.md
