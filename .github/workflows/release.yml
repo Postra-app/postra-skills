@@ -50,5 +50,6 @@ jobs:
             echo "::error::$GITHUB_REF_NAME has no message. Tag with: git tag -a $GITHUB_REF_NAME"
             exit 1
           fi
-          git tag --list --format='%(contents)' "$GITHUB_REF_NAME" > notes.md
+          # The subject and the body, so a signed tag's signature stays out.
+          git tag --list --format='%(contents:subject)%0a%0a%(contents:body)' "$GITHUB_REF_NAME" > notes.md
           gh release create "$GITHUB_REF_NAME" dist/*.zip --title "$GITHUB_REF_NAME" --notes-file notes.md
