@@ -6,7 +6,7 @@
 
 <p align="center">
   <strong>Plan, write and schedule your social media posts by asking your AI assistant.</strong><br/>
-  Nine ready-made skills for Claude, ChatGPT and other assistants.
+  Ten ready-made skills for Claude, ChatGPT and other assistants.
 </p>
 
 <p align="center">
@@ -37,10 +37,10 @@ There are two ways to connect. They give your assistant different tools:
 
 | Way | What your assistant can do |
 |---|---|
-| **From the directory** (Claude, ChatGPT) | Plan, schedule and report: channels, drafts and scheduled posts, your media library, the calendar and analytics. It can move or delete a post. It does not make AI graphics or AI video. |
-| **The full server** (custom connector or API key) | Everything above except moving and deleting, which it asks you to approve, plus AI graphics, AI video and Postra's own assistant. |
+| **From the directory** (Claude, ChatGPT) | Plan, schedule and report: channels, drafts and scheduled posts, your media library, the calendar and analytics. It can move or delete a post. It does not make AI graphics or AI video and does not join clips. |
+| **The full server** (custom connector or API key) | Everything above except moving and deleting, which it asks you to approve, plus AI graphics, AI video, joining clips into one video and Postra's own assistant. |
 
-Every skill works with both, except `branded-post` and the AI video in `video-post`, which need the full server.
+Every skill works with both, except `branded-post`, the AI video in `video-post` and joining clips in `promo-video`, which need the full server.
 
 **Claude, from the directory:** open [claude.ai/directory/postra](https://claude.ai/directory/postra), add Postra and sign in with your Postra account.
 
@@ -89,6 +89,7 @@ Ask in your own words, or type `/` and pick a skill. In Claude Code the skills a
 | `blog-to-posts` | One article turned into a post for each channel, each from a different angle, with an optional branded graphic | "Turn this article into posts for LinkedIn, X and Instagram: https://..." |
 | `branded-post` | One finished post with a matching graphic in your brand colours and voice | "Make an Instagram post with a graphic: 20% off all bikes this weekend." |
 | `video-post` | A short AI video from a description, or your own video, posted with the right cover and settings for each platform | "Make a 9:16 video of a barista pouring latte art and post it as a reel." |
+| `promo-video` | One video put together from several clips in your library, with text on the clips and your logo at the end, then posted | "Join my three café clips into one reel, add our web address at the end and post it on Instagram." |
 | `repurpose-post` | A post you already published, turned into new posts for other channels or a later date | "Reuse last Tuesday's LinkedIn post on X and Threads." |
 | `calendar-check` | What is planned, what failed and why, and which days are empty | "What is scheduled for next week, and did anything fail?" |
 | `fix-failed-posts` | Each failed post explained in plain words, with a corrected post ready to go | "My Pinterest post did not go out. Fix it." |
