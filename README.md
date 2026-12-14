@@ -49,7 +49,7 @@ Every skill works with both, except `branded-post`, the AI video in `video-post`
 **Claude, the full server (web and desktop):** open Settings, then Connectors, then Add custom connector. Name it Postra, paste the address below and sign in with your Postra account.
 
 ```
-https://app.postra.co.uk/api/mcp
+https://app.postra.co.uk/api/mcp-oauth
 ```
 
 **Claude Code, the full server:** use your API key from Postra (Settings, Developers, Access).
