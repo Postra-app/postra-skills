@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "postra": {
+      "type": "http",
+      "url": "https://app.postra.co.uk/api/mcp-directory"
+    }
+  }
+}
