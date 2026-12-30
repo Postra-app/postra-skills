@@ -1,0 +1,14 @@
+{
+  "name": "postra",
+  "displayName": "Postra",
+  "version": "1.0.0",
+  "description": "Plan, write and schedule your social media posts in Postra: a week of posts, one post for every channel, a calendar check and a report",
+  "homepage": "https://postra.co.uk/docs/mcp/",
+  "privacyPolicyUrl": "https://postra.co.uk/privacy/",
+  "repository": "https://github.com/Postra-app/postra-skills",
+  "license": "MIT",
+  "author": {
+    "name": "Postra",
+    "url": "https://postra.co.uk"
+  }
+}

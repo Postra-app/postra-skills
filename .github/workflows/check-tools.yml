@@ -28,3 +28,8 @@ jobs:
       # that comes with the runner image is enough, no second pin to keep.
       - name: Check tool names in the skills
         run: node --version && node scripts/check-tools.mjs
+
+      # The version for Claude's directory is written from the same skills; it
+      # must be up to date and name no tool that makes images or video.
+      - name: Check the directory version
+        run: node scripts/build-directory-plugin.mjs --check
